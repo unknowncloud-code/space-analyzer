@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: space-analyzer
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app.py --server.port=$PORT --server.address=0.0.0.0 --server.headless=true --browser.gatherUsageStats=false
+    envVars:
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: OPENAI_BASE_URL
+        value: https://dashscope.aliyuncs.com/compatible-mode/v1
+      - key: MODEL_NAME
+        value: qwen-vl-max
+      - key: PYTHON_VERSION
+        value: "3.10.13"
+    disk:
+      name: space-analyzer-data
+      mountPath: /opt/render/project/src/data
+      sizeGB: 1

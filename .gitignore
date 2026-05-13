@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.env
+input_images/
+output_data/
+output_reports/
+space_analyzer.log
+*.xlsx
+*.log
